@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Curse In Spaceship Down To Earth - Lodi vs Werpanot</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:Arial;background:#050510;color:#fff}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 5px #22c55e}50%{box-shadow:0 0 25px #22c55e}}
+@keyframes fire{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.floaty{animation:floaty 2s ease-in-out infinite}.glow{animation:glow 2s ease infinite}.fire{animation:fire 1s ease infinite}.shake{animation:shake .3s ease infinite}
+.gem{cursor:pointer}.gem:hover{transform:scale(1.1)}.gem.eaten{opacity:.25;filter:grayscale(1)}
+#gameCanvas{width:100%;height:420px;background:linear-gradient(to bottom,#0a0a2e 0%,#1a1a4a 35%,#2d1b0a 70%,#1a0f00 100%);border:3px solid #a855f7;border-radius:20px;position:relative;overflow:hidden}
+#lodiEl{position:absolute;bottom:30px;left:40px;width:90px;height:90px;background:radial-gradient(circle at 30% 30%,#fde68a,#d97706,#92400e);border-radius:50% 50% 40% 40%;border:3px solid #facc15;z-index:10;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;text-align:center;color:#000;box-shadow:0 0 20px gold}
+#werpaEl{position:absolute;bottom:20px;right:30px;width:130px;height:150px;background:radial-gradient(circle at 30% 30%,#4ade80,#166534,#052e16);border-radius:40% 40% 30% 30%;border:3px solid #ef4444;z-index:10;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;text-align:center;color:#fff;box-shadow:0 0 25px red}
+.bullet{position:absolute;font-size:28px;z-index:5}.enemy{position:absolute;width:50px;height:50px;background:#16a34a;border:2px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;z-index:5}
+.gemDrop{position:absolute;width:30px;height:30px;border-radius:50%;z-index:5;animation:floaty 1s ease-in-out infinite}
+.bar{height:20px;border-radius:999px;transition:width .4s}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99}
+#dlg.show{display:flex}
+</style>
+</head>
+<body class="p-4 max-w-5xl mx-auto">
+<div class="flex justify-between bg-zinc-900 p-3 rounded-xl sticky top-0 z-50 flex-wrap gap-2"><b class="text-yellow-400">🛸 THE CURSE IN SPACESHIP DOWN TO EARTH</b><div class="flex gap-2"><a href="#story" class="bg-zinc-700 px-3 py-1 rounded">Story</a><a href="#gems" class="bg-zinc-700 px-3 py-1 rounded">Gems</a><a href="#game" class="bg-zinc-700 px-3 py-1 rounded">Game</a></div></div>
+
+<div class="text-center mt-4">
+<p class="text-yellow-400">✨ 3D ANIME REALISTIC GAME — HINDI CUBE — HINDI EMOJI LANG ✨</p>
+<h1 class="text-4xl font-bold">THE CURSE IN<br><span class="text-purple-400">SPACESHIP DOWN TO EARTH</span></h1>
+<p>Lodi The Dog Savior vs Werpanot Shokoy — Zombie Piranha Humanoid!</p>
+<div class="flex justify-center gap-2 flex-wrap mt-3">
+<div class="bg-white text-black p-3 rounded-2xl floaty w-[180px]"><div class="w-[70px] h-[70px] mx-auto rounded-full" style="background:radial-gradient(circle,#fde68a,#92400e)"></div><b>LODI</b><br><small>Protagonist • Dog Savior • German Shepherd • Golden Armor</small></div>
+<div class="bg-red-600 p-3 rounded-2xl floaty w-[180px] fire"><div class="w-[70px] h-[90px] mx-auto rounded-2xl" style="background:radial-gradient(circle,#4ade80,#052e16)"></div><b>WERPANOT</b><br><small>Villain • Zombie Shokoy • 3 Meters • Slimy Green</small></div>
+<div class="bg-blue-600 p-3 rounded-2xl floaty w-[180px]"><div class="w-[70px] h-[70px] mx-auto rounded-full bg-purple-300"></div><b>ZOMBALUNGOT</b><br><small>Mentor • Wizard • 1000 Years • Necromancer</small></div>
+<div class="bg-zinc-700 p-3 rounded-2xl floaty w-[180px]"><div class="w-[70px] h-[70px] mx-auto rounded-full bg-white"></div><b>PETMALU</b><br><small>Astronaut Traitor • Kinain ni Werpanot</small></div>
+</div>
+<button id="startBtn" class="bg-green-600 p-4 px-8 rounded-xl font-bold text-lg mt-4 glow">▶️ START GAME — CLICK MO AKO!</button>
+<button onclick="speakSafe('Lodi, ako si Wizard Zombalungot. Kainin mo ang sampung gems!')" class="bg-yellow-500 text-black p-4 rounded-xl font-bold mt-4">🔊 AI VOICE: WIZARD</button>
+<p id="debug" class="text-green-400 text-sm mt-2">✅ Game loaded! START BUTTON READY!</p>
+</div>
+
+<div id="story" class="bg-zinc-900 p-4 rounded-2xl mt-4 leading-relaxed">
+<h2 class="text-center text-purple-400 font-bold text-xl">📖 BUONG KWENTO — MAHABA PERO BUO!</h2>
+<p class="mt-2">Noong unang panahon, wala pang spaceship. Si <b>Petmalu</b> astronaut pumunta sa Moon. Best friend niya si <b>Lodi the Dog</b> — 20 years magkaibigan. Sa Moon, nakita ni Petmalu ang <b>Piranha Human</b> — good pa siya. Pero <b>IN-INJECT ni Petmalu ng SERUM — kakaibang Periodic Element!</b> Naging <b>Zombie Piranha Humanoid = SHOKOY!</b> Kinain niya ng buhay si Petmalu! Simot! Naging <b>WERPA a.k.a WERPANOT!</b> The more kumakain siya, the more lumalakas at nagiging IMMORTAL! Bumaba sa Earth, tumalon ng malaking bagsak! Sinira siyudad, village, gobyerno! Sumigaw mga tao: <b>SAKLOLO! MAY HALIMAW!</b> Dumating missiles, tanks, navy, airforce — <b>TABLA PA RIN!</b> 100 YEARS, 25% na lang tao, nagtago sa TUNNEL! Si Lodi nagbasa ng Wizard Book, binasa pangalan <b>ZOMBALUNGOT</b> — lumabas Wizard mula sa kabilang buhay! Immortal Wizard, 1000 years, master ng Necromancer! Sabi ni Wizard: <b>Kainin mo 10 GEMS! Pag nangalahati ka lang, TALO KA! Kawawa mga tao!</b> Goal: 10/10 Gems, talunin Werpanot, ibalik 100% populasyon, mga tahanan, mga nakain! Pag hindi — <b>END OF THE WORLD!</b></p>
+</div>
+
+<div id="gems" class="mt-4">
+<h2 class="text-center text-yellow-400 font-bold text-xl">💎 10 LEGEND GEMS — CLICK PARA KAININ!</h2>
+<p class="text-center">Gems: <b><span id="gemCount">0</span>/10</b> | Power: <b><span id="power">0%</span></b> | Score: <b><span id="score">0</span></b></p>
+<div id="gemGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2 mt-2"></div>
+</div>
+
+<div id="game" class="mt-4">
+<h2 class="text-center font-bold text-xl">🎮 PLAY NOW — 3D GAME!</h2>
+<p class="text-center text-sm">Controls: A / D = Galaw, SPACE / W = Talon, J = Kagat, E = Kain Gem | Mobile: Buttons sa baba</p>
+<div class="flex justify-between flex-wrap gap-2 mb-2">
+<div>LODI HP: <div class="bg-zinc-700 rounded-full w-[180px]"><div id="lodiHP" class="bar bg-green-500 text-center text-xs leading-5" style="width:100%">100%</div></div></div>
+<div>WERPANOT HP: <div class="bg-zinc-700 rounded-full w-[180px]"><div id="werpaHP" class="bar bg-red-500 text-center text-xs leading-5" style="width:100%">100%</div></div></div>
+<div>Time: <span id="timer">0</span>s | Level: <span id="level">1</span></div>
+</div>
+<div id="gameCanvas">
+<div id="lodiEl">LODI<br>DOG<br>SHOKOY</div>
+<div id="werpaEl">WERPANOT<br>SHOKOY<br>BOSS</div>
+<div id="msg" class="absolute top-2 left-1/2 -translate-x-1/2 bg-black p-2 rounded font-bold text-center text-sm z-20">Pindutin START GAME muna!</div>
+<div class="absolute bottom-2 left-2 text-[10px] bg-black/70 p-1 rounded">MANILA CITY — DESTROYED — TUNNEL — 100 YEARS</div>
+<div class="absolute bottom-2 right-2 text-[10px] bg-black/70 p-1 rounded">SPACESHIP DOWN TO EARTH</div>
+</div>
+<div class="flex gap-2 mt-2 justify-center flex-wrap">
+<button onclick="moveLodi(-30)" class="bg-zinc-700 p-2 rounded-xl">◀ LEFT</button>
+<button onclick="jumpLodi()" class="bg-zinc-700 p-2 rounded-xl">⬆ JUMP</button>
+<button onclick="moveLodi(30)" class="bg-zinc-700 p-2 rounded-xl">RIGHT ▶</button>
+<button onclick="attack()" class="bg-red-600 p-2 rounded-xl font-bold">🦷 KAGAT / TIRA</button>
+<button onclick="eatNearest()" class="bg-green-600 p-2 rounded-xl font-bold">💎 KAIN GEM</button>
+<button onclick="resetGame()" class="bg-blue-600 p-2 rounded-xl">🔄 RESET</button>
+</div>
+<p id="gameStatus" class="text-center mt-2">Hint: START GAME, kainin 10 gems, tirahin si Werpanot!</p>
+</div>
+
+<div id="dlg"><div class="bg-zinc-900 border-2 border-green-500 rounded-2xl p-5 max-w-sm w-full text-center"><div class="text-4xl">🏆</div><h2 class="font-bold text-green-400">PANALO SI LODI!</h2><p id="dlgText" class="text-sm mt-2"></p><button onclick="document.getElementById('dlg').classList.remove('show')" class="bg-green-600 w-full p-2 rounded-xl font-bold mt-3">OK!</button></div></div>
+
+<script>
+var gems=[
+{name:"Plutonium",color:"#ef4444",title:"DOOM GEM",desc:"Radioactive! Malakas sumabog! Walang laban si Werpanot!"},
+{name:"Radon",color:"#a855f7",title:"PHANTOM GEM",desc:"Poisonous Gas! Liliit si Werpanot hanggang mamatay immortal niya!"},
+{name:"Polonium",color:"#22c55e",title:"ASSASSIN GEM",desc:"Poisonous ngipin! Kagat mo, magble-bleed internal organs niya!"},
+{name:"Cesium",color:"#f97316",title:"LIQUID FIRE GEM",desc:"Magiging Apoy Shokoy Dog ka! Tabla kayo pero 100% apoy mo = 0% fatal death niya!"},
+{name:"Ununpentium",color:"#3b82f6",title:"REALITY SHATTER",desc:"Rebound! Mabilis tira mo, mabagal siya! Hihina skills niya!"},
+{name:"Osmium",color:"#6b7280",title:"CRUSHING GEM",desc:"Gravitate tira niya! Hindi siya makaka-survive sa dust/lupa!"},
+{name:"Francium",color:"#eab308",title:"CHAIN REACTION",desc:"Fire vs Water! Mas malakas fire mo, dudugo balat niya!"},
+{name:"Thorium",color:"#f8fafc",title:"SUNLIGHT GEM",desc:"Tuyo lalamunan niya! Hindi makakakalat virus! Madali kainin laman niya!"},
+{name:"Neptunium",color:"#06b6d4",title:"OCEAN SLAYER",desc:"Tubig vs Tubig! Tabla water niya = Patay kaagad siya!"},
+{name:"Californium",color:"#000000",title:"ATOMIC CURSE",desc:"Immortal vs Immortal! Talo Werpanot! Protagonist Animal Shokoys mananalo!"}
+];
+var eaten=0, score=0, lodiHP=100, werpaHP=100, lodiX=40, gameOn=false, time=0, timerInt=null;
+function speakSafe(t){try{if('speechSynthesis' in window){var u=new SpeechSynthesisUtterance(t);u.lang='en-US';window.speechSynthesis.speak(u)}}catch(e){}}
+function playSound(f){try{var a=new (window.AudioContext||window.webkitAudioContext)();var o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();setTimeout(function(){o.stop()},150)}catch(e){}}
+function buildGems(){var grid=document.getElementById('gemGrid');grid.innerHTML='';for(var i=0;i<gems.length;i++){var d=document.createElement('div');d.innerHTML='<div id="gem'+i+'" class="gem bg-zinc-800 p-3 rounded-2xl text-center" onclick="eatGem('+i+')"><div style="width:40px;height:40px;border-radius:50%;margin:0 auto;background:'+gems[i].color+';box-shadow:0 0 15px '+gems[i].color+'"></div><b>'+(i+1)+'. '+gems[i].name+'</b><br><small class="text-yellow-400">'+gems[i].title+'</small><br><small>'+gems[i].desc+'</small><br><span class="bg-green-600 px-2 rounded text-xs">CLICK TO EAT</span></div>';grid.appendChild(d);}}
+function eatGem(i){var el=document.getElementById('gem'+i);if(!el||el.classList.contains('eaten'))return;el.classList.add('eaten');eaten++;score+=100;document.getElementById('gemCount').innerText=eaten;document.getElementById('power').innerText=(eaten*10)+'%';document.getElementById('score').innerText=score;playSound(800);speakSafe('Kinain ni Lodi ang '+gems[i].name);document.getElementById('gameStatus').innerText='Kinain mo: '+gems[i].name+' — '+gems[i].title+'! Power '+(eaten*10)+'%!';if(eaten===10){document.getElementById('msg').innerText='🔥 10/10 GEMS! PWEDE MO NA TALUNIN SI WERPANOT!';speakSafe('Lodi, sampu na gems mo! Talunin mo si Werpanot!');}}
+function startGame(){gameOn=true;time=0;score=0;lodiHP=100;werpaHP=100;eaten=0;lodiX=40;buildGems();document.getElementById('gemCount').innerText='0';document.getElementById('power').innerText='0%';document.getElementById('score').innerText='0';document.getElementById('timer').innerText='0';document.getElementById('debug').innerText='✅ GAME STARTED! Kainin mo 10 Gems!';document.getElementById('msg').innerText='🎮 GAME START! Kainin mo 10 Gems!';document.getElementById('gameStatus').innerText='🎮 GAME START! Click gems sa taas!';document.getElementById('lodiEl').style.left='40px';updateHP();playSound(600);speakSafe('Game start! Lodi, iligtas mo ang mundo!');if(timerInt)clearInterval(timerInt);timerInt=setInterval(function(){if(gameOn){time++;document.getElementById('timer').innerText=time;if(time%8===0)spawnEnemy();}},1000);alert('🎮 GAME START NA! Kainin mo 10 Gems, tapos tirahin mo si Werpanot!');}
+function spawnEnemy(){if(!gameOn)return;var c=document.getElementById('gameCanvas');var e=document.createElement('div');e.className='enemy';e.innerText='SHOKOY';e.style.right='0px';e.style.bottom='30px';c.appendChild(e);var r=0;var mv=setInterval(function(){r+=5;e.style.right=r+'px';if(r>350){clearInterval(mv);if(e.parentNode)e.parentNode.removeChild(e);lodiHP-=10;updateHP();if(lodiHP<=0)gameOver(false);}},80);}
+function updateHP(){var l=document.getElementById('lodiHP');l.style.width=lodiHP+'%';l.innerText=lodiHP+'%';var w=document.getElementById('werpaHP');w.style.width=werpaHP+'%';w.innerText=werpaHP+'%';}
+function moveLodi(dx){lodiX=Math.max(10,Math.min(500,lodiX+dx));document.getElementById('lodiEl').style.left=lodiX+'px';}
+function jumpLodi(){var el=document.getElementById('lodiEl');el.style.bottom='120px';setTimeout(function(){el.style.bottom='30px'},400);}
+function attack(){if(!gameOn){alert('Pindutin START GAME muna!');return;}if(eaten<10){alert('Kainin mo muna 10 GEMS! '+eaten+'/10 pa lang!');return;}playSound(1000);var c=document.getElementById('gameCanvas');var b=document.createElement('div');b.className='bullet';b.innerText='🔥🦷';b.style.left=(lodiX+70)+'px';b.style.bottom='60px';c.appendChild(b);var x=lodiX+70;var mv=setInterval(function(){x+=15;b.style.left=x+'px';if(x>550){clearInterval(mv);if(b.parentNode)b.parentNode.removeChild(b);werpaHP-=20;updateHP();var w=document.getElementById('werpaEl');w.classList.add('shake');setTimeout(function(){w.classList.remove('shake')},300);if(werpaHP<=0)gameOver(true);}},30);score+=50;document.getElementById('score').innerText=score;}
+function eatNearest(){var idx=-1;for(var i=0;i<10;i++){if(!document.getElementById('gem'+i).classList.contains('eaten')){idx=i;break;}}if(idx===-1){alert('10/10 na! Tirahin mo na si Werpanot!');return;}eatGem(idx);}
+function gameOver(win){gameOn=false;if(timerInt)clearInterval(timerInt);if(win){document.getElementById('msg').innerText='🏆 PANALO SI LODI!';document.getElementById('dlgText').innerText='Nabalik 100% populasyon! Ikaw ang SUPER HERO! Score: '+score+' Time: '+time+'s';document.getElementById('dlg').classList.add('show');speakSafe('Panalo si Lodi!');}else{document.getElementById('msg').innerText='💀 TALO... Try ulit!';alert('💀 TALO... Try ulit! Kainin mo 10 Gems!');}}
+function resetGame(){location.reload();}
+document.addEventListener('DOMContentLoaded',function(){buildGems();var btn=document.getElementById('startBtn');if(btn)btn.addEventListener('click',startGame);});
+document.addEventListener('keydown',function(e){if(e.key==='a'||e.key==='ArrowLeft')moveLodi(-30);if(e.key==='d'||e.key==='ArrowRight')moveLodi(30);if(e.key===' '||e.key==='w')jumpLodi();if(e.key==='j')attack();if(e.key==='e')eatNearest();});
+</script>
+</body></html>
